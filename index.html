@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-chart-line"></i>
+            <h1>SalesDash</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="sales">
+                <i class="fas fa-chart-bar"></i>
+                <span>Sales</span>
+            </a>
+            <a href="#" class="nav-item" data-page="customers">
+                <i class="fas fa-users"></i>
+                <span>Customers</span>
+            </a>
+            <a href="#" class="nav-item" data-page="products">
+                <i class="fas fa-box"></i>
+                <span>Products</span>
+            </a>
+            <a href="#" class="nav-item" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="toggle-sidebar" id="toggleSidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="page-title">Dashboard</h2>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=0D8ABC&color=fff" alt="Profile">
+                </div>
+            </div>
+        </header>
+
+        <!-- Pages Container -->
+        <div class="pages-container">
+            <!-- Dashboard Page -->
+            <div class="page active" id="dashboard-page">
+        <section class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Total Revenue</h3>
+                    <p class="stat-value">$125,430</p>
+                    <p class="stat-change positive"><i class="fas fa-arrow-up"></i> 12.5% from last month</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Total Orders</h3>
+                    <p class="stat-value">1,234</p>
+                    <p class="stat-change positive"><i class="fas fa-arrow-up"></i> 8.2% from last month</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Total Customers</h3>
+                    <p class="stat-value">856</p>
+                    <p class="stat-change positive"><i class="fas fa-arrow-up"></i> 5.3% from last month</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Avg Order Value</h3>
+                    <p class="stat-value">$452</p>
+                    <p class="stat-change negative"><i class="fas fa-arrow-down"></i> 2.1% from last month</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Container -->
+        <section class="charts-container">
+            <!-- Monthly Sales Bar Chart -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Monthly Sales</h3>
+                    <span class="chart-period">2024</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="monthlySalesChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Product Category Pie Chart -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Product Category Sales</h3>
+                    <span class="chart-period">Q1 2024</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="productCategoryChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Yearly Revenue Line Chart -->
+            <div class="chart-card full-width">
+                <div class="chart-header">
+                    <h3>Yearly Revenue Trend</h3>
+                    <span class="chart-period">2022 - 2024</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="yearlyRevenueChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Regional Sales Doughnut Chart -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Regional Sales Distribution</h3>
+                    <span class="chart-period">Current</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="regionalSalesChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Profit Growth Area Chart -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Profit Growth</h3>
+                    <span class="chart-period">Last 12 Months</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="profitGrowthChart"></canvas>
+                </div>
+            </div>
+        </section>
+            </div>
+
+            <!-- Sales Page -->
+            <div class="page" id="sales-page">
+                <section class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Monthly Sales</h3>
+                            <p class="stat-value">$45,230</p>
+                            <p class="stat-change positive"><i class="fas fa-arrow-up"></i> 15.3% from last month</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Profit Margin</h3>
+                            <p class="stat-value">28.5%</p>
+                            <p class="stat-change positive"><i class="fas fa-arrow-up"></i> 3.2% improvement</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-receipt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Transactions</h3>
+                            <p class="stat-value">2,847</p>
+                            <p class="stat-change positive"><i class="fas fa-arrow-up"></i> 12.1% more transactions</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="charts-container">
+                    <div class="chart-card full-width">
+                        <div class="chart-header">
+                            <h3>Sales Performance</h3>
+                            <span class="chart-period">Last 30 Days</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <p style="text-align: center; color: var(--text-secondary); padding: 40px;">Sales analytics and trends coming soon...</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Customers Page -->
+            <div class="page" id="customers-page">
+                <section class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Active Customers</h3>
+                            <p class="stat-value">652</p>
+                            <p class="stat-change positive"><i class="fas fa-arrow-up"></i> 18 new this month</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Customer Satisfaction</h3>
+                            <p class="stat-value">4.8/5</p>
+                            <p class="stat-change positive"><i class="fas fa-arrow-up"></i> 0.3 points up</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                            <i class="fas fa-redo"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Repeat Purchase Rate</h3>
+                            <p class="stat-value">64%</p>
+                            <p class="stat-change positive"><i class="fas fa-arrow-up"></i> 7% increase</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="charts-container">
+                    <div class="chart-card full-width">
+                        <div class="chart-header">
+                            <h3>Customer Demographics</h3>
+                            <span class="chart-period">Current Quarter</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <p style="text-align: center; color: var(--text-secondary); padding: 40px;">Customer insights and analytics coming soon...</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Products Page -->
+            <div class="page" id="products-page">
+                <section class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Total Products</h3>
+                            <p class="stat-value">342</p>
+                            <p class="stat-change positive"><i class="fas fa-arrow-up"></i> 28 new products</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Top Performer</h3>
+                            <p class="stat-value">Widget Pro</p>
+                            <p class="stat-change positive"><i class="fas fa-star"></i> $8,450 revenue</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <i class="fas fa-warehouse"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Low Stock Items</h3>
+                            <p class="stat-value">12</p>
+                            <p class="stat-change negative"><i class="fas fa-alert"></i> Needs reordering</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="charts-container">
+                    <div class="chart-card full-width">
+                        <div class="chart-header">
+                            <h3>Product Inventory</h3>
+                            <span class="chart-period">Current Stock</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <p style="text-align: center; color: var(--text-secondary); padding: 40px;">Product inventory and performance metrics coming soon...</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page" id="settings-page">
+                <section class="settings-container">
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <h3><i class="fas fa-paint-brush"></i> Appearance</h3>
+                        </div>
+                        <div class="settings-content">
+                            <p>Theme Mode: <span id="current-theme">Light Mode</span></p>
+                            <p>Current Theme: Light/Dark Toggle Active</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <h3><i class="fas fa-bell"></i> Notifications</h3>
+                        </div>
+                        <div class="settings-content">
+                            <p>Email Notifications: Enabled</p>
+                            <p>Dashboard Alerts: Active</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <h3><i class="fas fa-user"></i> Account</h3>
+                        </div>
+                        <div class="settings-content">
+                            <p>User: Admin User</p>
+                            <p>Role: Administrator</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <h3><i class="fas fa-lock"></i> Security</h3>
+                        </div>
+                        <div class="settings-content">
+                            <p>Two-Factor Authentication: Enabled</p>
+                            <p>Last Login: Today at 10:30 AM</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
